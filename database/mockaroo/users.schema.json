@@ -1,0 +1,8 @@
+[
+  { "name": "firstName", "type": "First Name" },
+  { "name": "lastName", "type": "Last Name" },
+  { "name": "email", "type": "Email Address" },
+  { "name": "roleName", "type": "Custom List", "values": ["Instructor", "Student", "Admin"], "percentages": [16, 81, 3] },
+  { "name": "department", "type": "Department (Corporate)" },
+  { "name": "bio", "type": "Sentences", "min": 1, "max": 2 }
+]

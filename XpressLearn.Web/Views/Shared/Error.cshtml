@@ -1,0 +1,15 @@
+@model XpressLearn.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="content-card">
+    <span class="eyebrow text-dark">Application Error</span>
+    <h1>Something went wrong.</h1>
+    <p class="text-muted">An unexpected error occurred while processing the request.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+</section>

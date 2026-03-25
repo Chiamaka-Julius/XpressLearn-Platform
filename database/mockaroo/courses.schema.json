@@ -1,0 +1,8 @@
+[
+  { "name": "title", "type": "Course Name" },
+  { "name": "description", "type": "Sentences", "min": 2, "max": 4 },
+  { "name": "categoryName", "type": "Custom List", "values": ["Software Engineering", "Data Analytics", "Product Management", "Design", "Cybersecurity", "Finance", "Operations", "Leadership"] },
+  { "name": "instructorId", "type": "Row Number" },
+  { "name": "difficultyLevel", "type": "Custom List", "values": ["Beginner", "Intermediate", "Advanced"] },
+  { "name": "durationInMinutes", "type": "Number", "min": 45, "max": 180 }
+]

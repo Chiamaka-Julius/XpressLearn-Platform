@@ -1,0 +1,91 @@
+@model XpressLearn.Web.ViewModels.CreateCourseViewModel
+@{
+    var isEditMode = Model.CourseId > 0;
+    ViewData["Title"] = isEditMode ? "Edit Course" : "Create Course";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow text-dark">Course Creation</span>
+        <h1>@(isEditMode ? "Edit course" : "Create a course")</h1>
+        <p>Capture course metadata, assign an instructor, upload a thumbnail or resource file, and persist everything via a stored procedure.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back to courses</a>
+</section>
+
+<section class="form-card">
+    <form asp-action="@(isEditMode ? "Edit" : "Create")" method="post" enctype="multipart/form-data">
+        <input asp-for="CourseId" type="hidden" />
+        <input asp-for="ExistingFilePath" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div>
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="InstructorId" class="form-label"></label>
+                <select asp-for="InstructorId" asp-items="Model.Instructors" class="form-select">
+                    <option value="">Select instructor</option>
+                </select>
+                <span asp-validation-for="InstructorId" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="CategoryName" class="form-label"></label>
+                <input asp-for="CategoryName" class="form-control" list="category-list" />
+                <datalist id="category-list">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Value"></option>
+                    }
+                </datalist>
+                <span asp-validation-for="CategoryName" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="DifficultyLevel" class="form-label"></label>
+                <select asp-for="DifficultyLevel" class="form-select">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                <span asp-validation-for="DifficultyLevel" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="DurationInMinutes" class="form-label"></label>
+                <input asp-for="DurationInMinutes" class="form-control" />
+                <span asp-validation-for="DurationInMinutes" class="text-danger"></span>
+            </div>
+
+            <div>
+                <label asp-for="Upload" class="form-label"></label>
+                <input asp-for="Upload" class="form-control" />
+                @if (!string.IsNullOrWhiteSpace(Model.ExistingFilePath))
+                {
+                    <div class="form-text">Current file: <a href="@Model.ExistingFilePath" target="_blank">open existing upload</a></div>
+                }
+                <span asp-validation-for="Upload" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div>
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-3 flex-wrap">
+            <button type="submit" class="btn btn-primary">@(isEditMode ? "Update course" : "Save course")</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

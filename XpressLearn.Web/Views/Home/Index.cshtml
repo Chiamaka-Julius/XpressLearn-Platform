@@ -1,0 +1,71 @@
+﻿@model XpressLearn.Web.Models.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Assessment Overview";
+}
+
+<section class="hero-panel">
+    <div>
+        <span class="eyebrow">XPRESS-LEARN LMS</span>
+        <h1>Admin-ready course management with SQL Server, stored procedures, and Dapper.</h1>
+        <p class="hero-copy">
+            This implementation covers the assessment core: course creation with upload support, stored-procedure-only database access,
+            seeded LMS tables, and a category leaderboard that can be loaded dynamically.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" asp-controller="Courses" asp-action="Create">Create a course</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Dashboard" asp-action="Index">Open leaderboard</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <article>
+            <span class="stat-label">Recent courses</span>
+            <strong>@Model.RecentCourses.Count</strong>
+        </article>
+        <article>
+            <span class="stat-label">Tracked leaders</span>
+            <strong>@Model.TopCategoryLeaders.Count</strong>
+        </article>
+    </div>
+</section>
+
+<section class="section-grid">
+    <div class="content-card">
+        <div class="section-heading">
+            <h2>Latest courses</h2>
+            <a asp-controller="Courses" asp-action="Index">View all</a>
+        </div>
+        <div class="course-grid">
+            @foreach (var course in Model.RecentCourses)
+            {
+                <article class="course-card">
+                    <div class="course-card__meta">
+                        <span>@course.CategoryName</span>
+                        <span>@course.DifficultyLevel</span>
+                    </div>
+                    <h3>@course.Title</h3>
+                    <p>@course.InstructorName</p>
+                    <small>Created @course.CreatedAtUtc.ToString("dd MMM yyyy")</small>
+                </article>
+            }
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <h2>Category leaders</h2>
+            <a asp-controller="Dashboard" asp-action="Index">Live dashboard</a>
+        </div>
+        <div class="leader-list">
+            @foreach (var leader in Model.TopCategoryLeaders)
+            {
+                <article class="leader-row">
+                    <div>
+                        <strong>@leader.CategoryName</strong>
+                        <p>@leader.FullName</p>
+                    </div>
+                    <span>@leader.TotalScore.ToString("0.##") pts</span>
+                </article>
+            }
+        </div>
+    </div>
+</section>

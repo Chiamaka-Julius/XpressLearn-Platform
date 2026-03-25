@@ -1,0 +1,9 @@
+[
+  { "name": "userId", "type": "Number", "min": 96, "max": 500 },
+  { "name": "courseId", "type": "Number", "min": 1, "max": 500 },
+  { "name": "progressPercent", "type": "Number", "min": 50, "max": 100, "decimals": 2 },
+  { "name": "score", "type": "Number", "min": 55, "max": 100, "decimals": 2 },
+  { "name": "startedAtUtc", "type": "Datetime" },
+  { "name": "completedAtUtc", "type": "Datetime" },
+  { "name": "statusName", "type": "Custom List", "values": ["Completed", "In Progress"] }
+]

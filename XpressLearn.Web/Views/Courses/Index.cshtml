@@ -1,0 +1,74 @@
+@model IReadOnlyList<XpressLearn.Web.Models.CourseListItem>
+@{
+    ViewData["Title"] = "Course Management";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow text-dark">Admin Module</span>
+        <h1>Manage courses</h1>
+        <p>All course data shown here is expected to come from SQL Server stored procedures called through Dapper.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Add new course</a>
+</section>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success mb-4" role="alert">@successMessage</div>
+}
+
+<section class="content-card">
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">No courses were returned. Run the database setup and seed scripts, then create your first course.</div>
+    }
+    else
+    {
+        <div class="table-shell">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Category</th>
+                        <th>Instructor</th>
+                        <th>Difficulty</th>
+                        <th>Uploaded file</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var course in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@course.Title</strong>
+                        </td>
+                        <td>@course.CategoryName</td>
+                        <td>@course.InstructorName</td>
+                        <td>@course.DifficultyLevel</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(course.ThumbnailPath))
+                            {
+                                <a href="@course.ThumbnailPath" target="_blank">Open file</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">None</span>
+                            }
+                        </td>
+                        <td>@course.CreatedAtUtc.ToString("dd MMM yyyy")</td>
+                        <td class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@course.CourseId">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@course.CourseId" method="post" onsubmit="return confirm('Delete this course?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

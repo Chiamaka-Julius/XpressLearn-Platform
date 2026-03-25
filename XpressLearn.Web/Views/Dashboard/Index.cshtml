@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Leaderboard Dashboard";
+}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow text-dark">Analytics Dashboard</span>
+        <h1>Category leaderboard</h1>
+        <p>This page loads the top-scoring user or users for each category from a stored-procedure-backed JSON endpoint.</p>
+    </div>
+    <button class="btn btn-primary" type="button" id="refreshLeaderboard">Refresh data</button>
+</section>
+
+<section class="dashboard-card">
+    <div id="leaderboardState" class="loading-state">Loading leaderboard...</div>
+    <div class="table-shell d-none" id="leaderboardTableShell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Total score</th>
+                    <th>Courses</th>
+                    <th>Attempts</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboardTableBody"></tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const state = document.getElementById("leaderboardState");
+            const tableShell = document.getElementById("leaderboardTableShell");
+            const tableBody = document.getElementById("leaderboardTableBody");
+            const refreshButton = document.getElementById("refreshLeaderboard");
+
+            async function loadLeaderboard() {
+                state.textContent = "Loading leaderboard...";
+                state.classList.remove("d-none");
+                tableShell.classList.add("d-none");
+
+                const response = await fetch('@Url.Action("LeaderboardData", "Dashboard")', {
+                    headers: { "X-Requested-With": "XMLHttpRequest" }
+                });
+
+                if (!response.ok) {
+                    state.textContent = "Unable to load leaderboard data. Confirm the database is configured and the stored procedures are installed.";
+                    return;
+                }
+
+                const rows = await response.json();
+                if (!rows.length) {
+                    state.textContent = "No leaderboard rows were returned yet.";
+                    return;
+                }
+
+                tableBody.innerHTML = rows.map(row => `
+                    <tr>
+                        <td><strong>${row.categoryName}</strong></td>
+                        <td>${row.fullName}</td>
+                        <td>${row.email}</td>
+                        <td>${Number(row.totalScore).toFixed(2)}</td>
+                        <td>${row.courseCount}</td>
+                        <td>${row.attemptCount}</td>
+                    </tr>`).join("");
+
+                state.classList.add("d-none");
+                tableShell.classList.remove("d-none");
+            }
+
+            refreshButton.addEventListener("click", loadLeaderboard);
+            loadLeaderboard();
+        })();
+    </script>
+}
